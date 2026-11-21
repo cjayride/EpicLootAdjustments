@@ -1,5 +1,12 @@
 # EpicLootAdjustments Progress
 
+# 1.5.20 — set ability SFX distance cap
+
+- Status: **completed** (Gale test log clean: loads 1.5.20, no errors)
+- DLL: `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll` (1.5.20.0)
+- ZIP: `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\dist\cjayride-EpicLootAdjustments-1.5.20.zip` (5 flat entries)
+- Config: `Set Abilities / MaxAudibleDistance` default **24**
+
 # 1.5.19 — quiver color shards
 
 ## Goal

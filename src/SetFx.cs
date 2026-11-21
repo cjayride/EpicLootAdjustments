@@ -33,7 +33,8 @@ namespace Cjayride.EpicLootAdjustments
             "Earthshaker", "Firebrand", "Artillery", "Assassin", "Hexen", "Huldu",
             "SpiritAnimal", "ShieldThrow", "Kinetic", "Overwhelming", "Jotunn",
             "Gullveig", "EitrInfusion", "Quarry", "HelHarvest", "PiercingBolt",
-            "ConjuredArrow", "Frostwalker", "LifeSiphon", "NineSteps"
+            "ConjuredArrow", "Frostwalker", "LifeSiphon", "NineSteps",
+            "EL_SetAura", "SetAura"
         };
 
         static readonly string[] SmokeHints = { "smoke", "mist", "fog", "dust", "steam", "puff", "cloud" };
@@ -46,6 +47,7 @@ namespace Cjayride.EpicLootAdjustments
         static readonly List<Light> LightBuffer = new List<Light>();
 
         public static ConfigEntry<float> Volume;
+        public static ConfigEntry<float> MaxAudibleDistance;
         public static ConfigEntry<bool> DisableSmoke;
         public static ConfigEntry<bool> ReduceParticles;
         public static ConfigEntry<bool> DisableVisuals;
@@ -59,6 +61,13 @@ namespace Cjayride.EpicLootAdjustments
                 new ConfigDescription(
                     "Volume scale for EpicLoot legendary set abilities (Ragnar frost cone, Berserker, Bulwark, Undying, and newer set abilities). 1 is the original volume.",
                     new AcceptableValueRange<float>(0f, 1f)));
+            MaxAudibleDistance = config.Bind(
+                "Set Abilities",
+                "MaxAudibleDistance",
+                24f,
+                new ConfigDescription(
+                    "Cap 3D sound falloff for set-ability and full-set aura effects (meters). Epic Loot often sets very large maxDistance, so other players' procs and aura loops stay audible far away. 0 disables the cap.",
+                    new AcceptableValueRange<float>(0f, 128f)));
             DisableSmoke = config.Bind(
                 "Set Abilities",
                 "DisableSmokeEffects",
@@ -157,6 +166,8 @@ namespace Cjayride.EpicLootAdjustments
             bool smoke = DisableSmoke != null && DisableSmoke.Value;
             bool reduce = ReduceParticles != null && ReduceParticles.Value;
             bool scaleAudio = volume < 1f;
+            float maxAudible = MaxAudibleDistance != null ? MaxAudibleDistance.Value : 24f;
+            bool clampDistance = maxAudible > 0f;
 
             int id = root.GetInstanceID();
 
@@ -168,27 +179,38 @@ namespace Cjayride.EpicLootAdjustments
             }
 
             // Nothing to change: skip every component scan on this effect.
-            if (!scaleAudio && !visuals && !smoke && !reduce)
+            if (!scaleAudio && !visuals && !smoke && !reduce && !clampDistance)
             {
                 return;
             }
 
-            if (scaleAudio)
+            if (scaleAudio || clampDistance)
             {
                 ZsfxBuffer.Clear();
                 root.GetComponentsInChildren(true, ZsfxBuffer);
                 for (int i = 0; i < ZsfxBuffer.Count; i++)
                 {
-                    ScaleSound(ZsfxBuffer[i], volume);
+                    TuneAudio(ZsfxBuffer[i], volume, scaleAudio, maxAudible, clampDistance);
                 }
 
                 SourceBuffer.Clear();
                 root.GetComponentsInChildren(true, SourceBuffer);
                 for (int i = 0; i < SourceBuffer.Count; i++)
                 {
-                    if (SourceBuffer[i] != null)
+                    AudioSource source = SourceBuffer[i];
+                    if (source == null)
                     {
-                        SourceBuffer[i].volume *= volume;
+                        continue;
+                    }
+
+                    if (scaleAudio)
+                    {
+                        source.volume *= volume;
+                    }
+
+                    if (clampDistance)
+                    {
+                        ClampAudioSourceDistance(source, maxAudible);
                     }
                 }
             }
@@ -296,20 +318,117 @@ namespace Cjayride.EpicLootAdjustments
             }
         }
 
-        static void ScaleSound(ZSFX sound, float volume)
+        static void TuneAudio(ZSFX sound, float volume, bool scaleAudio, float maxAudible, bool clampDistance)
         {
             if (sound == null)
             {
                 return;
             }
 
-            sound.m_minVol *= volume;
-            sound.m_maxVol *= volume;
+            if (scaleAudio)
+            {
+                sound.m_minVol *= volume;
+                sound.m_maxVol *= volume;
+            }
+
             AudioSource source = sound.GetComponent<AudioSource>();
-            if (source != null)
+            if (source == null)
+            {
+                return;
+            }
+
+            if (scaleAudio)
             {
                 source.volume *= volume;
             }
+
+            if (clampDistance)
+            {
+                ClampAudioSourceDistance(source, maxAudible);
+            }
+        }
+
+        static void ClampAudioSourceDistance(AudioSource source, float maxAudible)
+        {
+            if (source == null || maxAudible <= 0f)
+            {
+                return;
+            }
+
+            if (source.maxDistance > maxAudible)
+            {
+                source.maxDistance = maxAudible;
+            }
+
+            float minCap = maxAudible * 0.5f;
+            if (source.minDistance > minCap)
+            {
+                source.minDistance = minCap;
+            }
+        }
+
+        // Blocks other players' set proc / aura sounds beyond MaxAudibleDistance (2D or oversized falloff).
+        public static bool ShouldPlayForLocalListener(ZSFX sound)
+        {
+            float maxAudible = MaxAudibleDistance != null ? MaxAudibleDistance.Value : 0f;
+            if (maxAudible <= 0f || sound == null)
+            {
+                return true;
+            }
+
+            Player local = Player.m_localPlayer;
+            if (local == null)
+            {
+                return true;
+            }
+
+            if (!TryGetSetEffectRoot(sound.transform, out _))
+            {
+                return true;
+            }
+
+            Transform playerRoot = FindPlayerRoot(sound.transform);
+            if (playerRoot != null && playerRoot == ((Component)local).transform)
+            {
+                return true;
+            }
+
+            float dist = Vector3.Distance(sound.transform.position, local.transform.position);
+            return dist <= maxAudible;
+        }
+
+        static bool TryGetSetEffectRoot(Transform start, out Transform root)
+        {
+            Transform t = start;
+            while (t != null)
+            {
+                if (IsSetEffect(t.name))
+                {
+                    root = t;
+                    return true;
+                }
+
+                t = t.parent;
+            }
+
+            root = null;
+            return false;
+        }
+
+        static Transform FindPlayerRoot(Transform start)
+        {
+            Transform t = start;
+            while (t != null)
+            {
+                if (t.GetComponent<Player>() != null)
+                {
+                    return t;
+                }
+
+                t = t.parent;
+            }
+
+            return null;
         }
 
         static void TrimParticles(ParticleSystem system, bool smoke, bool reduce, bool visuals)
@@ -427,14 +546,15 @@ namespace Cjayride.EpicLootAdjustments
     [HarmonyPatch(typeof(ZSFX), "Play")]
     static class SetFxZsfxPatch
     {
-        static void Prefix(ZSFX __instance)
+        static bool Prefix(ZSFX __instance)
         {
             if (__instance == null || SetFx.Volume == null)
             {
-                return;
+                return true;
             }
 
             SetFx.ResolveAndApply(__instance);
+            return SetFx.ShouldPlayForLocalListener(__instance);
         }
     }
 }

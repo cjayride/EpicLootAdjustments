@@ -33,6 +33,7 @@ A **boss**, or a creature at **5+ stars**, can keep an over-tier gear drop **2%*
 Reduce the volume and visual intensity of legendary set abilities.
 
 - **Audio volume:** Configurable, default `0.35`.
+- **Max audible distance:** Configurable, default `24` meters — limits how far away you hear other players' set procs and aura sounds (`0` = no cap).
 - **Visual effects:** Optional smoke, particle, and visual reduction.
 - Includes effects associated with Ragnar, Berserker, Bulwark, Undying, and related set abilities.
 - **`Set Abilities / BulwarkDuration`** (default `3`) — seconds of total damage immunity granted by the Heimdall 3-piece **Bulwark** ability. Epic Loot bakes this number into its own asset bundle, where no config or patch file can reach it; `5` is the stock duration.
@@ -79,6 +80,7 @@ Available settings include:
 | Lucky Drops | `TierStep` | `1` biome tier above the zone, maximum |
 | Lucky Drops | `RequireZoneBoss` | `true` — the jackpot item's zone boss must be defeated first |
 | Set Abilities | Audio volume | `0.35` |
+| Set Abilities | MaxAudibleDistance | `24` — other players' set SFX falloff cap (`0` = off) |
 | Set Abilities | Visual effect reduction | Optional |
 | Interface | `HideEpicLootConfigButton` | `true` |
 | Interface | `HideEpicLootOutdatedConfigPrompt` | `true` |

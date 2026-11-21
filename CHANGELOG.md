@@ -1,3 +1,6 @@
+## 1.5.20
+- **FIX:** Epic Loot set ability and full-set aura sounds could stay audible **100+ meters** away from other players. Epic Loot ships many of those emitters with very large 3D `maxDistance` values. `Set Abilities / MaxAudibleDistance` (default **24**) caps falloff on matched set VFX and skips playing proc sounds beyond that range for non-local players. Set `0` to disable the cap.
+
 ## 1.5.19
 - **FIX:** Enchanted BetterArchery quivers showed 4 shard slots but rejected **color** shardstones (`$mod_epicloot_socket_shardunsupported`). EpicLoot looks up shard effects by slot category; quivers are **Misc** and classify as **Unknown**, so only unique shards with a uniform effect (Firewalker) worked. Quivers now classify as **Utility** for shard lookup, matching the enchant roll.
 
