@@ -1,7 +1,7 @@
-## 1.5.21
-- **NEW:** `Creature Infusions` — thin or remove CLLC infusion flame visuals; combat unchanged.
-- **NEW:** `Loot Beams / ReduceLootBeams` (default **false**) — thinner magic drop beams when enabled.
-- **NEW:** `Creature Stars / StripStarParticles` (default **false**) — HUD stars stay; strip extra star body particles when enabled.
+## 1.5.22
+- **NEW:** `Creature Infusions` — `ReduceInfusionVisuals` / `DisableInfusionFlames` thin or remove CLLC infusion flame VFX; infusion combat unchanged.
+- **NEW:** `Loot Beams / ReduceLootBeams` (default **false**) — shorter, dimmer magic-item drop beams when enabled.
+- **NEW:** `Creature Stars / StripStarParticles` (default **false**) — optional extra star-body particles only; does not disable lights (HUD/CLLC affix star colors stay). CJAY pack enables loot beams; leaves star strip **off**.
 
 ## 1.5.20
 - **FIX:** Epic Loot set ability and full-set aura sounds could stay audible **100+ meters** away from other players. Epic Loot ships many of those emitters with very large 3D `maxDistance` values. `Set Abilities / MaxAudibleDistance` (default **24**) caps falloff on matched set VFX and skips playing proc sounds beyond that range for non-local players. Set `0` to disable the cap.

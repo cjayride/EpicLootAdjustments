@@ -56,7 +56,6 @@ namespace Cjayride.EpicLootAdjustments
         }
 
         static readonly List<ParticleSystem> Particles = new List<ParticleSystem>();
-        static readonly List<Light> Lights = new List<Light>();
 
         static void ParticleBufferClearAndFill(GameObject root)
         {
@@ -73,17 +72,6 @@ namespace Cjayride.EpicLootAdjustments
                 system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                 var emission = system.emission;
                 emission.enabled = false;
-                system.gameObject.SetActive(false);
-            }
-
-            Lights.Clear();
-            root.GetComponentsInChildren(true, Lights);
-            for (int i = 0; i < Lights.Count; i++)
-            {
-                if (Lights[i] != null)
-                {
-                    Lights[i].enabled = false;
-                }
             }
         }
     }
