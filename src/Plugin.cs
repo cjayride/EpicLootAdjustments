@@ -9,9 +9,10 @@ using UnityEngine;
 
 namespace Cjayride.EpicLootAdjustments
 {
-    [BepInPlugin("com.cjayride.epiclootadjustments", "EpicLootAdjustments", "1.5.20")]
+    [BepInPlugin("com.cjayride.epiclootadjustments", "EpicLootAdjustments", "1.5.21")]
     [BepInDependency("randyknapp.mods.epicloot")]
     [BepInDependency("ishid4.mods.betterarchery", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("org.bepinex.plugins.creaturelevelcontrol", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -40,6 +41,9 @@ namespace Cjayride.EpicLootAdjustments
             ShardSocketOverride.Bind(Config);
             BulwarkTuning.Bind(Config);
             QuiverEnchants.Bind(Config);
+            CllcInfusionFx.Bind(Config);
+            LootBeamFx.Bind(Config);
+            StarFx.Bind(Config);
             var harmony = new Harmony("com.cjayride.epiclootadjustments");
             harmony.PatchAll();
             EpicLootPatches.TryPatch(harmony);
@@ -49,6 +53,8 @@ namespace Cjayride.EpicLootAdjustments
             ShardSocketOverride.TryPatch(harmony);
             BulwarkTuning.TryPatch(harmony);
             QuiverEnchants.TryPatch(harmony);
+            CllcInfusionFx.TryPatch(harmony);
+            LootBeamFx.TryPatch(harmony);
             IsInitialized = true;
             Log.LogInfo("Ready. Mapped " + LootMappings.CreatureZones.Count + " creatures.");
         }

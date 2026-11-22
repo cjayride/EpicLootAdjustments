@@ -39,6 +39,18 @@ Reduce the volume and visual intensity of legendary set abilities.
 - **`Set Abilities / BulwarkDuration`** (default `3`) — seconds of total damage immunity granted by the Heimdall 3-piece **Bulwark** ability. Epic Loot bakes this number into its own asset bundle, where no config or patch file can reach it; `5` is the stock duration.
 - Uses compatibility-safe optional hooks to accommodate Epic Loot API differences.
 
+### 🔥 Creature Level & Control infusion flames
+
+CLLC wraps infused creatures in a cloned flame + smoke particle prefab. Combat infusions stay on; only the wrapping VFX is thinned.
+
+- **`Creature Infusions / ReduceInfusionVisuals`** (default **true**) — disable smoke, cap remaining particles, turn off particle lights/trails, skip Chaos recolor every 5 seconds.
+- **`Creature Infusions / DisableInfusionFlames`** (default **false**) — destroy the flame object. Infusion damage and name tags still apply.
+
+### Loot beams and starred creatures
+
+- **`Loot Beams / ReduceLootBeams`** (default **false**) — shorter, thinner, dimmer magic-item drop columns; still visible when on.
+- **`Creature Stars / StripStarParticles`** (default **false**) — HUD stars stay when on; extra star-level particles/lights on the body are stopped.
+
 ### 🖥️ Interface Customization
 
 Hide Epic Loot's pause-menu **Mod Config** button.
@@ -81,6 +93,8 @@ Available settings include:
 | Lucky Drops | `RequireZoneBoss` | `true` — the jackpot item's zone boss must be defeated first |
 | Set Abilities | Audio volume | `0.35` |
 | Set Abilities | MaxAudibleDistance | `24` — other players' set SFX falloff cap (`0` = off) |
+| Creature Infusions | `ReduceInfusionVisuals` | `true` — thin CLLC infusion flame particles (combat unchanged) |
+| Creature Infusions | `DisableInfusionFlames` | `false` — remove infusion flame objects entirely |
 | Set Abilities | Visual effect reduction | Optional |
 | Interface | `HideEpicLootConfigButton` | `true` |
 | Interface | `HideEpicLootOutdatedConfigPrompt` | `true` |

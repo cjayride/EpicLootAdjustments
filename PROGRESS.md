@@ -1,5 +1,21 @@
 # EpicLootAdjustments Progress
 
+# 1.5.22 — loot beams + star particles
+
+- Status: **completed** (build 0 warnings)
+- DLL: `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll` (1.5.22.0)
+- ZIP: `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\dist\cjayride-EpicLootAdjustments-1.5.22.zip`
+- ReduceLootBeams default true; StripStarParticles default true
+- Pack cfg + dependency 1.5.22; pack CHANGELOG not touched
+
+# 1.5.21 — CLLC infusion flame visuals
+
+- Status: **completed** (build succeeded, 0 warnings)
+- Goal: Keep CLLC infusion **gameplay**. Thin the cloned flame/smoke particles that wrap infused creatures (Plains camps, star mobs).
+- Settings: `ReduceInfusionVisuals` default true; `DisableInfusionFlames` default false.
+- DLL: `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll` (1.5.21.0)
+- ZIP: `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\dist\cjayride-EpicLootAdjustments-1.5.21.zip` (5 flat entries)
+
 # 1.5.20 — set ability SFX distance cap
 
 - Status: **completed** (Gale test log clean: loads 1.5.20, no errors)
