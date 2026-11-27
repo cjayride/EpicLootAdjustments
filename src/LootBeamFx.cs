@@ -15,6 +15,7 @@ namespace Cjayride.EpicLootAdjustments
         static readonly HashSet<int> Touched = new HashSet<int>();
         const int TouchedCap = 4096;
         static FieldInfo BeamField;
+        static Type LootBeamType;
 
         public static ConfigEntry<bool> ReduceBeams;
 
@@ -29,33 +30,57 @@ namespace Cjayride.EpicLootAdjustments
 
         public static void TryPatch(Harmony harmony)
         {
-            Type type = AccessTools.TypeByName("EpicLoot.LootBeams.LootBeam");
-            if (type == null)
+            LootBeamType = AccessTools.TypeByName("EpicLoot.LootBeams.LootBeam");
+            if (LootBeamType == null)
             {
                 Plugin.Log.LogInfo("EpicLoot LootBeam was not found. Drop beams are unchanged.");
                 return;
             }
 
-            MethodInfo update = AccessTools.Method(type, "Update");
+            BeamField = AccessTools.Field(LootBeamType, "Beam")
+                ?? AccessTools.Field(LootBeamType, "_beam");
+
+            Type managerType = AccessTools.TypeByName("EpicLoot.LootBeams.LootBeamManager");
+            MethodInfo show = managerType != null
+                ? AccessTools.DeclaredMethod(managerType, "Show", new[] { LootBeamType })
+                : null;
+
+            if (show != null)
+            {
+                harmony.Patch(show, postfix: new HarmonyMethod(typeof(LootBeamFx), nameof(AfterShow)));
+                Plugin.Log.LogInfo("EpicLoot loot beams will be reduced (pooled beams, Epic Loot 0.16+).");
+                return;
+            }
+
+            MethodInfo update = AccessTools.DeclaredMethod(LootBeamType, "Update");
             if (update == null)
             {
-                Plugin.Log.LogWarning("EpicLoot LootBeam.Update was not found. Drop beams are unchanged.");
+                Plugin.Log.LogWarning("EpicLoot loot beam hooks were not found (no LootBeamManager.Show or LootBeam.Update). Drop beams are unchanged.");
                 return;
             }
 
-            BeamField = AccessTools.Field(type, "_beam");
-            harmony.Patch(update, postfix: new HarmonyMethod(typeof(LootBeamFx), nameof(AfterUpdate)));
-            Plugin.Log.LogInfo("EpicLoot loot beams will be reduced.");
+            harmony.Patch(update, postfix: new HarmonyMethod(typeof(LootBeamFx), nameof(AfterLegacyUpdate)));
+            Plugin.Log.LogInfo("EpicLoot loot beams will be reduced (legacy per-drop Update).");
         }
 
-        public static void AfterUpdate(object __instance)
+        public static void AfterShow(object drop)
         {
-            if (ReduceBeams == null || !ReduceBeams.Value || __instance == null || BeamField == null)
+            TryTrimDrop(drop);
+        }
+
+        public static void AfterLegacyUpdate(object __instance)
+        {
+            TryTrimDrop(__instance);
+        }
+
+        static void TryTrimDrop(object drop)
+        {
+            if (ReduceBeams == null || !ReduceBeams.Value || drop == null || BeamField == null)
             {
                 return;
             }
 
-            var beam = BeamField.GetValue(__instance) as GameObject;
+            var beam = BeamField.GetValue(drop) as GameObject;
             if (beam == null)
             {
                 return;

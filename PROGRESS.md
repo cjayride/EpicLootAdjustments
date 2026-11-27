@@ -1,5 +1,14 @@
 # EpicLootAdjustments Progress
 
+## 2025-11-27 — Loot beams vs Epic Loot 0.16
+- **Status:** completed (code + Release build)
+- **Issue:** Harmony could not find `LootBeam.Update`; `ReduceLootBeams` had no effect on 0.16.
+- **Cause:** Epic Loot 0.16 moved beam lifecycle to `LootBeamManager` (pooled beams); `LootBeam` only registers and exposes `Beam` field.
+- **Fix:** `LootBeamFx.TryPatch` → postfix `LootBeamManager.Show`, field `Beam` or legacy `_beam`; fallback `LootBeam.Update` for older Epic Loot.
+- **Build:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll` (1.5.23)
+
+# EpicLootAdjustments Progress (archive header below)
+
 # 1.5.22 — loot beams + star particles
 
 - Status: **completed** (build 0 warnings)
