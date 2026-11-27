@@ -6,6 +6,8 @@
 - **Cause:** Epic Loot 0.16 moved beam lifecycle to `LootBeamManager` (pooled beams); `LootBeam` only registers and exposes `Beam` field.
 - **Fix:** `LootBeamFx.TryPatch` → postfix `LootBeamManager.Show`, field `Beam` or legacy `_beam`; fallback `LootBeam.Update` for older Epic Loot.
 - **Build:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll` (1.5.23)
+- **ZIP:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\dist\cjayride-EpicLootAdjustments-1.5.23.zip` (5 flat entries)
+- **Git:** `b9cd12e` on `main`, tag `v1.5.23` pushed
 
 # EpicLootAdjustments Progress (archive header below)
 
