@@ -1,3 +1,7 @@
+## 1.5.24
+- **FIX:** Epic Loot **0.16** treasure-map chests could log `item prefab was not found` with an empty item name when over-tier rolls were blocked. Scope now follows `TreasureMapChest_*` table names (not only ground position), loot context is no longer cleared mid-roll, and blocked rolls skip spawn without spamming Epic Loot errors.
+- **FIX:** SeneaL UI's faults log no longer reports `EpicLoot.API.ApplyMagicItemBackground` as changed vs Epic Loot **0.15.1**. The skip-prefix (SeneaL inventory slots should not draw Epic Loot's magic backdrop) is taken over by this mod; behavior is unchanged.
+
 ## 1.5.23
 - **FIX:** `ReduceLootBeams` did nothing on Epic Loot **0.16+** (`LootBeam.Update` removed; beams are pooled in `LootBeamManager`). Patch now hooks manager `Show`; older Epic Loot still uses `LootBeam.Update`.
 

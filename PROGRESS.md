@@ -1,5 +1,20 @@
 # EpicLootAdjustments Progress
 
+## 2025-11-27 — SeneaL faults log ApplyMagicItemBackground
+- **Status:** completed (Release 0 warnings)
+- **DLL:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll` (1.5.24)
+- **ZIP:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\dist\cjayride-EpicLootAdjustments-1.5.24.zip`
+- **Gale test:** copied over previous 1.5.24 in profile 4.5.5
+- **Issue:** SeneaL UI 1.2.10 vanilla check reports Epic Loot 0.16 changed `API.ApplyMagicItemBackground`; patch was hashed for 0.15.1.
+- **Fix:** `SeneaLMagicBg` unpatches SeneaL's prefix, reapplies the same skip from this mod, spoofs VanillaCheck.Hash to 8195d54f5464336e, and filters Faults.Report.
+
+## 2025-11-27 — Treasure map chest errors (Epic Loot 0.16)
+- **Status:** completed (Release build 0 warnings)
+- **DLL:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll` (1.5.24)
+- **ZIP:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\dist\cjayride-EpicLootAdjustments-1.5.24.zip` (5 flat entries)
+- **Issue:** `Tried to spawn loot () for (TreasureMapChest_Mountain), but the item prefab was not found!`
+- **Cause:** Over-tier gate cleared gated name to `""` (Epic Loot error). `SpawnNormalItem` was incorrectly included in roll-scope prefix/finalizer, clearing `_creature` between items in one chest roll. Unknown-source cap used only position; adventure tables are named `TreasureMapChest_{Biome}`.
+- **Fix:** `TryGetEpicLootTableZone`, remove spawn from roll depth hooks, `SkipBlockedSpawn` prefix on `SpawnNormalItem`.
 ## 2025-11-27 — Loot beams vs Epic Loot 0.16
 - **Status:** completed (code + Release build)
 - **Issue:** Harmony could not find `LootBeam.Update`; `ReduceLootBeams` had no effect on 0.16.

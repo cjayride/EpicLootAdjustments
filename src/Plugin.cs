@@ -9,8 +9,9 @@ using UnityEngine;
 
 namespace Cjayride.EpicLootAdjustments
 {
-    [BepInPlugin("com.cjayride.epiclootadjustments", "EpicLootAdjustments", "1.5.23")]
+    [BepInPlugin("com.cjayride.epiclootadjustments", "EpicLootAdjustments", "1.5.24")]
     [BepInDependency("randyknapp.mods.epicloot")]
+    [BepInDependency("seneaL.valheim.ui", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ishid4.mods.betterarchery", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("org.bepinex.plugins.creaturelevelcontrol", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
@@ -55,6 +56,7 @@ namespace Cjayride.EpicLootAdjustments
             QuiverEnchants.TryPatch(harmony);
             CllcInfusionFx.TryPatch(harmony);
             LootBeamFx.TryPatch(harmony);
+            SeneaLMagicBg.TryPatch(harmony);
             IsInitialized = true;
             Log.LogInfo("Ready. Mapped " + LootMappings.CreatureZones.Count + " creatures.");
         }
@@ -102,6 +104,14 @@ namespace Cjayride.EpicLootAdjustments
 
             if (LootMappings.TryGetCreature(objectName, out creature, out zone, out maxTier))
             {
+                return true;
+            }
+
+            if (LootMappings.TryGetEpicLootTableZone(objectName, out string tableZone, out int tableTier))
+            {
+                creature = objectName;
+                zone = "loottable:" + tableZone;
+                maxTier = tableTier;
                 return true;
             }
 
@@ -203,6 +213,7 @@ namespace Cjayride.EpicLootAdjustments
         static string _zone;
         static int _maxTier;
         static int _rollDepth;
+        static bool _skipNextSpawnNormalItem;
 
         public static void TryPatch(Harmony harmony)
         {
@@ -236,10 +247,6 @@ namespace Cjayride.EpicLootAdjustments
                 return;
             }
 
-            var begin = new HarmonyMethod(typeof(EpicLootPatches), nameof(BeginDrop));
-            var end = new HarmonyMethod(typeof(EpicLootPatches), nameof(EndDrop));
-            harmony.Patch(spawn, prefix: begin, finalizer: end);
-
             foreach (MethodInfo method in AccessTools.GetDeclaredMethods(roller))
             {
                 if (method.Name != "RollLootTableInternal")
@@ -272,7 +279,21 @@ namespace Cjayride.EpicLootAdjustments
             }
 
             harmony.Patch(gated, postfix: new HarmonyMethod(typeof(EpicLootPatches), nameof(FilterGatedItem)));
+            harmony.Patch(spawn, prefix: new HarmonyMethod(typeof(EpicLootPatches), nameof(SkipBlockedSpawn)));
             Plugin.Log.LogInfo("EpicLoot over-tier gear will be removed. Drops are not rewritten.");
+        }
+
+        // SpawnNormalItem logs an error when the gated prefab name is empty. Skipping the
+        // spawn avoids spam when we intentionally clear an over-tier roll.
+        public static bool SkipBlockedSpawn()
+        {
+            if (!_skipNextSpawnNormalItem)
+            {
+                return true;
+            }
+
+            _skipNextSpawnNormalItem = false;
+            return false;
         }
 
         // RollLootTableInternal exposes the drop point, so an unmapped creature can be
@@ -343,6 +364,7 @@ namespace Cjayride.EpicLootAdjustments
                     Plugin.Log.LogInfo(_creature + " (" + _zone + ") blocked " + __result);
                 }
 
+                _skipNextSpawnNormalItem = true;
                 __result = "";
             }
             catch (Exception ex)

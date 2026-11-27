@@ -167,6 +167,40 @@ namespace Cjayride.EpicLootAdjustments
             return ZoneTiers.TryGetValue(zone, out tier);
         }
 
+        // Epic Loot adventure loot tables use object names like TreasureMapChest_Mountain.
+        // Prefer that suffix over ground position so chest loot is capped to the table biome.
+        static readonly Dictionary<string, string> TreasureMapBiomes =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "Meadows", "Meadows" },
+                { "BlackForest", "Black Forest" },
+                { "Swamp", "Swamp" },
+                { "Mountain", "Mountain" },
+                { "Plains", "Plains" },
+                { "Mistlands", "Mistlands" },
+                { "AshLands", "Ashlands" },
+                { "DeepNorth", "Deep North" }
+            };
+
+        public static bool TryGetEpicLootTableZone(string objectName, out string zone, out int tier)
+        {
+            zone = null;
+            tier = 0;
+            const string prefix = "TreasureMapChest_";
+            if (string.IsNullOrEmpty(objectName) || !objectName.StartsWith(prefix, StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            string suffix = objectName.Substring(prefix.Length);
+            if (!TreasureMapBiomes.TryGetValue(suffix, out zone))
+            {
+                return false;
+            }
+
+            return ZoneTiers.TryGetValue(zone, out tier);
+        }
+
         // Suffixes Valheim and CJAYCRAFT content mods put on an otherwise-identical
         // creature prefab, so the base creature's zone applies to the variant.
         static readonly string[] SpawnSuffixes =

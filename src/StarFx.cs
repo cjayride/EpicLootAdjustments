@@ -17,7 +17,7 @@ namespace Cjayride.EpicLootAdjustments
                 "Creature Stars",
                 "StripStarParticles",
                 false,
-                "Keep star count on the HUD and CLLC size/tint. Disable extra glow/particle children vanilla turns on for starred creatures. Combat and loot stars are unchanged.");
+                "Keep star count on the HUD and CLLC star scaling/tint. Disable extra glow/particle children vanilla turns on for starred creatures. Combat and loot stars are unchanged.");
         }
     }
 
