@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Cjayride.EpicLootAdjustments
 {
-    [BepInPlugin("com.cjayride.epiclootadjustments", "EpicLootAdjustments", "1.5.24")]
+    [BepInPlugin("com.cjayride.epiclootadjustments", "EpicLootAdjustments", "1.5.25")]
     [BepInDependency("randyknapp.mods.epicloot")]
     [BepInDependency("seneaL.valheim.ui", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ishid4.mods.betterarchery", BepInDependency.DependencyFlags.SoftDependency)]
@@ -45,9 +45,11 @@ namespace Cjayride.EpicLootAdjustments
             CllcInfusionFx.Bind(Config);
             LootBeamFx.Bind(Config);
             StarFx.Bind(Config);
+            ForgeSetChance.Bind(Config);
             var harmony = new Harmony("com.cjayride.epiclootadjustments");
             harmony.PatchAll();
             EpicLootPatches.TryPatch(harmony);
+            ForgeSetChance.TryPatch(harmony);
             SetFx.TryPatch(harmony);
             ConfigButtonHide.TryPatch(harmony);
             OutdatedConfigHide.TryPatch(harmony);

@@ -1,3 +1,6 @@
+## 1.5.25
+- **NEW:** `[Balance]` **Forge set item chance** — higher legendary-set roll chance when enchanting at the forge only; mob drops still use Epic Loot's global Set Item Drop Chance (default forge **0.25**, config `Forge Set Item Chance` / `ForgeSetItemChanceEnabled`).
+
 ## 1.5.24
 - **FIX:** Epic Loot **0.16** treasure-map chests could log `item prefab was not found` with an empty item name when over-tier rolls were blocked. Scope now follows `TreasureMapChest_*` table names (not only ground position), loot context is no longer cleared mid-roll, and blocked rolls skip spawn without spamming Epic Loot errors.
 - **FIX:** SeneaL UI's faults log no longer reports `EpicLoot.API.ApplyMagicItemBackground` as changed vs Epic Loot **0.15.1**. The skip-prefix (SeneaL inventory slots should not draw Epic Loot's magic backdrop) is taken over by this mod; behavior is unchanged.
