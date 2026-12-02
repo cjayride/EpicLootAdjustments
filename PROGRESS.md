@@ -1,5 +1,11 @@
 # EpicLootAdjustments Progress
 
+## 2026-12-01 — 1.5.26 Personal Zone Cap
+- **Status:** built (Release 0 warnings). Not in-game tested.
+- **DLL:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll`
+- **ZIP:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\dist\cjayride-EpicLootAdjustments-1.5.26.zip`
+- Ashlands/Deep North gear capped at Plains until personal `defeated_queen`.
+
 ## 2025-11-27 — SeneaL faults log ApplyMagicItemBackground
 - **Status:** completed (Release 0 warnings)
 - **DLL:** `D:\AI-Agent-Projects\cjaycraft\Cjayride.CLCCLootPatch\bin\Release\net481\Cjayride.EpicLootAdjustments.dll` (1.5.24)

@@ -1,3 +1,15 @@
+## 1.5.29
+- Forge set chance: read Epic Loot `SetItemDropChance` as a **field** (0.16+), not a property.
+
+## 1.5.28
+- Keep the vanilla Frozen King in the Deep North boss room. Creature Level Control was deleting him from `DN_Bossroom`; that strip is undone (config `Keep Frozen King in Deep North boss room`, default on).
+
+## 1.5.27
+- HeroicBossCreatures: strip `HBC_` prefab prefix and map Frigga/Balder/MistQueen/AshDemon/DeepJotunn/AshQueen to the existing biome loot rows.
+
+## 1.5.26
+- **NEW:** `[Personal Zone Cap]` — in Ashlands and Deep North, magic **gear** is capped at Plains (pre-Mistlands) until **this player** has `defeated_queen`. Materials, trophies, food unchanged. Config: Enabled, Cap Ashlands, Cap Deep North, Required unique key, Cap tier. Defaults on.
+
 ## 1.5.25
 - **NEW:** `[Balance]` **Forge set item chance** — higher legendary-set roll chance when enchanting at the forge only; mob drops still use Epic Loot's global Set Item Drop Chance (default forge **0.25**, config `Forge Set Item Chance` / `ForgeSetItemChanceEnabled`).
 

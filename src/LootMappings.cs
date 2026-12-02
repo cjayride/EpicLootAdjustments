@@ -80,7 +80,7 @@ namespace Cjayride.EpicLootAdjustments
                 "Bjorn", "BlackForestSpider", "ForestSpider", "Green_Butterfly", "Greydwarf", "Greydwarf_Elite",
                 "Greydwarf_Purple", "Greydwarf_Purple_Shroom", "Greydwarf_Shaman", "JumpingSpider", "LandMolluscan",
                 "Molluscan", "NormalSkeletonWarrior", "Skeleton", "SkeletonWarrior", "Skeleton_NoArcher", "TreeSpider", "Troll",
-                "gd_king", "Skeleton_Hildir", "Golden_Troll_Miniboss", "GoldenTheElder");
+                "gd_king", "Skeleton_Hildir", "Golden_Troll_Miniboss", "GoldenTheElder", "Spider_Boss");
             AddCreatures("Swamp",
                 "Abomination", "Blob", "BlobElite", "BogWitchKvastur", "Draugr", "DraugrShip", "Draugr_Elite", "Draugr_Ranged",
                 "Ghost", "GreenSpider", "Leech", "Leech_Calf", "Leech_cave", "LurkingSpiderSwamp", "ML_DraugrShip",
@@ -89,7 +89,7 @@ namespace Cjayride.EpicLootAdjustments
             AddCreatures("Mountain",
                 "Bat", "Drake", "Fenring", "Fenring_Cultist", "GhostWarrior", "Hatchling", "SnowSpider", "StoneGolem",
                 "Ulv", "Wolf", "Wolf_cub",
-                "Dragon", "Ulv_Hildir", "FrostwingFae", "GoldenModer");
+                "Dragon", "Ulv_Hildir", "FrostwingFae", "GoldenModer", "NightmareDragon");
             AddCreatures("Plains",
                 "BlobTar", "BrownSpider", "Deathsquito", "DwarfGoblin", "DwarfGoblinLoot", "DwarfGoblinShaman", "FulingShip",
                 "Goblin", "GoblinArcher", "GoblinBase", "GoblinBrute", "GoblinBruteBros", "GoblinBruteBros_nochest",
@@ -107,12 +107,12 @@ namespace Cjayride.EpicLootAdjustments
                 "Charred_Twitcher_Summoned", "DamnedOne_TW", "DvergerAshlands", "FallenValkyrie", "FireGolem",
                 "FireSkeletonWarrior", "InfernalMinotaur", "ML_AshHatchling", "ML_AshHuldra", "MagmaSkarab", "Morgen",
                 "Morgen_NonSleeping", "ObsidianGolem", "SkeletonWarriorFire", "Volture",
-                "Fader", "HelDemon");
+                "Fader", "HelDemon", "Surtr");
             AddCreatures("Deep North",
                 "Barka", "BlobFrost", "CrystalhideUrsar", "CrystalhideUrsar_Cub", "Elaking", "EyelessOne", "FallenWarrior",
                 "FrigidSpider", "FrostSpider", "Frostling", "Gammeltroll", "Hexen", "IceGolem", "IceSkeletonWarrior",
                 "IceSkeletonWarriorT6", "Krigen", "Moose", "SkeletonWarriorIce",
-                "KallFimbulbringer", "Jotunn");
+                "KallFimbulbringer", "Jotunn", "FrozenKing", "FrozenKing_p2", "FrozenKing_p3");
             AddCreatures("Ocean",
                 "CommonJellyfish", "DeepSeaMolluscan", "DeepSeaSerpent", "DeepSea_Serpent", "Kraken", "KrakenLD",
                 "ML_DeepSeaMolluscan", "ML_JellyFish0", "Seal", "Serpent");
@@ -359,6 +359,35 @@ namespace Cjayride.EpicLootAdjustments
             if (clone >= 0)
             {
                 name = name.Remove(clone);
+            }
+
+            if (name.StartsWith("HBC_", StringComparison.Ordinal))
+            {
+                name = name.Substring(4);
+            }
+
+            switch (name)
+            {
+                case "Frigga":
+                    name = "Spider_Boss";
+                    break;
+                case "Balder":
+                    name = "NightmareDragon";
+                    break;
+                case "MistQueen":
+                    name = "SvartalfarQueen";
+                    break;
+                case "AshDemon":
+                    name = "HelDemon";
+                    break;
+                case "DeepJotunn":
+                    name = "Jotunn";
+                    break;
+                case "AshQueen":
+                case "AshQueen2":
+                case "AshQueen3":
+                    name = "AshHuldraQueen";
+                    break;
             }
 
             if (name.Length == 0 || (name[0] != ' ' && name[name.Length - 1] != ' '))

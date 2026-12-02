@@ -18,6 +18,8 @@ Prevents creatures from dropping gear that exceeds the material tier of their ho
 
 **Biome progression:** Meadows → Black Forest → Swamp → Mountain/Ocean → Plains → Mistlands → Ashlands → Deep North.
 
+**Personal zone cap (default on):** In Ashlands and Deep North, gear drops are capped at **Plains** until **this player** has Queen (`defeated_queen`). Ore and other non-gear still drop. Settings under `[Personal Zone Cap]`.
+
 ### 🎰 Lucky Drops (Jackpots)
 
 A **boss**, or a creature at **5+ stars**, can keep an over-tier gear drop **2%** of the time — up to **one biome tier** above its zone.

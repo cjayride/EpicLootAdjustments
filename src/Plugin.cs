@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Cjayride.EpicLootAdjustments
 {
-    [BepInPlugin("com.cjayride.epiclootadjustments", "EpicLootAdjustments", "1.5.25")]
+    [BepInPlugin("com.cjayride.epiclootadjustments", "EpicLootAdjustments", "1.5.29")]
     [BepInDependency("randyknapp.mods.epicloot")]
     [BepInDependency("seneaL.valheim.ui", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ishid4.mods.betterarchery", BepInDependency.DependencyFlags.SoftDependency)]
@@ -37,6 +37,7 @@ namespace Cjayride.EpicLootAdjustments
             SetFx.Bind(Config);
             DropThatAllowList.Bind(Config);
             LuckyDrops.Bind(Config);
+            PersonalZoneCap.Bind(Config);
             ConfigButtonHide.Bind(Config);
             OutdatedConfigHide.Bind(Config);
             ShardSocketOverride.Bind(Config);
@@ -47,6 +48,7 @@ namespace Cjayride.EpicLootAdjustments
             StarFx.Bind(Config);
             ForgeSetChance.Bind(Config);
             var harmony = new Harmony("com.cjayride.epiclootadjustments");
+            FrozenKingRestore.Bind(Config, harmony);
             harmony.PatchAll();
             EpicLootPatches.TryPatch(harmony);
             ForgeSetChance.TryPatch(harmony);
@@ -61,6 +63,11 @@ namespace Cjayride.EpicLootAdjustments
             SeneaLMagicBg.TryPatch(harmony);
             IsInitialized = true;
             Log.LogInfo("Ready. Mapped " + LootMappings.CreatureZones.Count + " creatures.");
+        }
+
+        void Start()
+        {
+            FrozenKingRestore.UnpatchCllc();
         }
     }
 
@@ -164,6 +171,8 @@ namespace Cjayride.EpicLootAdjustments
             {
                 owner = DropContext.Creature;
             }
+
+            maxTier = PersonalZoneCap.Clamp(maxTier, position, PersonalZoneCap.PlayerForDrop(owner, position));
 
             for (int i = 0; i < __result.Count; i++)
             {
@@ -312,6 +321,7 @@ namespace Cjayride.EpicLootAdjustments
             }
 
             DropScope.Resolve(objectName, dropPoint, out _creature, out _zone, out _maxTier);
+            _maxTier = PersonalZoneCap.Clamp(_maxTier, dropPoint, PersonalZoneCap.PlayerForDrop(DropContext.Creature, dropPoint));
         }
 
         public static void BeginDropNoPosition(string objectName)

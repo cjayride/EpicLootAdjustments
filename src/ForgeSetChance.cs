@@ -19,7 +19,7 @@ namespace Cjayride.EpicLootAdjustments
         [ThreadStatic]
         static float? _savedSetChance;
 
-        static PropertyInfo _setChanceProp;
+        static MemberInfo _setChanceMember;
         static MethodInfo _rollUnique;
 
         public static void Bind(ConfigFile config)
@@ -41,14 +41,15 @@ namespace Cjayride.EpicLootAdjustments
             Type roller = AccessTools.TypeByName("EpicLoot.LootRoller");
             _rollUnique = roller == null ? null : AccessTools.Method(roller, "RollUniqueInfo");
             Type elConfig = AccessTools.TypeByName("EpicLoot.Config.ELConfig");
-            _setChanceProp = elConfig == null ? null : AccessTools.Property(elConfig, "SetItemDropChance");
+            _setChanceMember = elConfig == null ? null : (MemberInfo)AccessTools.Field(elConfig, "SetItemDropChance")
+                ?? AccessTools.Property(elConfig, "SetItemDropChance");
 
             Type enchantUi = AccessTools.TypeByName("EpicLoot.CraftingV2.EnchantingUIController");
             MethodInfo enchant = enchantUi == null
                 ? null
                 : AccessTools.Method(enchantUi, "EnchantItemAndReturnSuccessDialog");
 
-            if (_rollUnique == null || _setChanceProp == null || enchant == null)
+            if (_rollUnique == null || _setChanceMember == null || enchant == null)
             {
                 Plugin.Log.LogWarning("Forge set chance: Epic Loot methods not found; feature off.");
                 return;
@@ -82,12 +83,12 @@ namespace Cjayride.EpicLootAdjustments
 
         static void BeforeRollUnique()
         {
-            if (!Enabled.Value || _forgeDepth <= 0 || _setChanceProp == null)
+            if (!Enabled.Value || _forgeDepth <= 0 || _setChanceMember == null)
             {
                 return;
             }
 
-            object entry = _setChanceProp.GetValue(null);
+            object entry = GetMemberValue(_setChanceMember);
             if (entry == null)
             {
                 return;
@@ -105,14 +106,14 @@ namespace Cjayride.EpicLootAdjustments
 
         static Exception AfterRollUnique(Exception __exception)
         {
-            if (!_savedSetChance.HasValue || _setChanceProp == null)
+            if (!_savedSetChance.HasValue || _setChanceMember == null)
             {
                 return __exception;
             }
 
             try
             {
-                object entry = _setChanceProp.GetValue(null);
+                object entry = GetMemberValue(_setChanceMember);
                 if (entry != null)
                 {
                     PropertyInfo valueProp = entry.GetType().GetProperty("Value");
@@ -125,6 +126,16 @@ namespace Cjayride.EpicLootAdjustments
             }
 
             return __exception;
+        }
+
+        static object GetMemberValue(MemberInfo member)
+        {
+            if (member is FieldInfo field)
+            {
+                return field.GetValue(null);
+            }
+
+            return (member as PropertyInfo)?.GetValue(null);
         }
     }
 }
