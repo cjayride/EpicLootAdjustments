@@ -1,3 +1,6 @@
+## 1.5.30
+- **FIX:** Guard Creature Level Control `setAffixBossZDO` when `ZNetView` / ZDO is not ready (stops `NullReferenceException` spam on boss affix spawns). Clears CLLC's internal spawn queue if spawn postfix still throws.
+
 ## 1.5.29
 - Forge set chance: read Epic Loot `SetItemDropChance` as a **field** (0.16+), not a property.
 
